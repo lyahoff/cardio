@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1019"><title>Кардиоверсия · КардиоСим</title><style id="ui">
+:root{color-scheme:dark;--bg:#0a1019;--panel:#111b29;--border:#263446;--sub:#9eafc4;--text:#eff5fc;--mint:#53e4c2;--green:#53f3a1;--blue:#43d5fc;--gold:#ffc36a;--red:#ff949c;--touch:#182536;--width:1120px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{border:0;cursor:pointer;background:none;padding:0;transition:background .14s,border-color .14s,color .14s,box-shadow .14s;touch-action:manipulation}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #73c3ff;outline-offset:3px}
+[hidden]{display:none!important}
+b,strong{font-weight:650}p,h1,h2,h3,ul,ol{margin:0}
+h1,h2,h3{line-height:1.22;letter-spacing:-.025em}
+h1{font-size:clamp(26px,2.4vw,32px);font-weight:690}
+h2{font-size:23px;font-weight:650}
+h3{font-size:18px}
+a{color:var(--mint);text-underline-offset:3px}
+svg{display:block;width:20px;height:20px;flex:none;stroke-width:1.8}
+.wrap{width:min(var(--width),calc(100% - 72px));margin:auto}
+.flex,.row,.btn,.icon,.tabs,.brand,.nav,.read-top,.step,.stages,.headtools{display:flex;align-items:center}
+.row{justify-content:space-between;gap:14px}
+.flex,.nav,.headtools{gap:10px}
+.btn,.icon{justify-content:center;gap:9px;min-height:40px;border:1px solid var(--border);border-radius:10px;font-size:14px;font-weight:550;color:#dbe6f4;background:#131e2d;padding:0 15px}
+.icon{min-width:40px;padding:0}
+.btn svg{width:18px;height:18px}
+.ghost{border-color:transparent;background:transparent;color:#b5c3d6}
+.primary{background:var(--mint);color:#04271f;border-color:transparent;font-weight:700;min-height:46px;font-size:16px;padding:0 21px}
+.muted,small{color:var(--sub)}
+.small,small{font-size:14px}
+.mint{color:var(--mint)}
+header{background:#0e1622;border-bottom:1px solid #202b3a}
+.top{height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.brand{font-size:22px;gap:10px;letter-spacing:-.8px;font-weight:720}
+.brand svg{width:39px;height:39px}
+.tabs{padding:4px;background:#080f18;border:1px solid #243143;border-radius:13px;gap:4px}
+.tabs button{background:transparent;border-color:transparent;min-height:36px;min-width:135px;color:#9cacc0;border-radius:9px;font-size:15px}
+.tabs [aria-pressed=true]{color:var(--mint);background:#12332f;border-color:#25514a}
+.nav{justify-self:end;gap:4px}
+.nav button{padding:0 12px}
+.nav button:last-child{padding-right:6px}
+.titlebar{padding:26px 0 20px}
+.titlebar .flex{gap:14px}
+.protocol{font-size:13px;line-height:24px;font-weight:650;letter-spacing:.06em;color:#adbed7;border-radius:6px;border:1px solid #303f56;padding:0 8px;background:#182335}
+#cases{font-variant-numeric:tabular-nums}
+#cases .chev{margin-left:4px;width:16px;color:var(--sub)}
+.monitor{background:#070e16;border:1px solid #2a3b4f;border-radius:19px;overflow:hidden;box-shadow:0 9px 28px #0002;}
+.monitor-top{padding:0 22px;height:58px;border-bottom:1px solid #203042;background:#111b28}
+.patient{gap:12px;font-size:15px}
+.patient svg{color:#a6b7cf}
+.patient .divider{display:inline-block;height:16px;width:1px;background:#344456;margin:0 5px}
+.pulse{gap:7px;color:#83e7c2;font-size:14px}
+.pulse:before{content:"";display:block;width:7px;height:7px;border-radius:9px;background:currentColor;box-shadow:0 0 8px #62e1c548}
+.pulse.wait{color:var(--gold)}
+.m-controls{gap:6px}
+.m-controls button{min-height:36px;min-width:36px;padding:0 8px;border-radius:8px}
+.m-controls .rule{height:18px;width:1px;background:#314053;margin:0 6px}
+.m-controls .active{color:var(--gold);background:#3b3121}
+.monitor-body{display:grid;grid-template-columns:minmax(0,1fr) 224px;height:clamp(285px,36vh,365px)}
+.screen{position:relative;display:grid;grid-template-rows:63% 37%;min-width:0;min-height:0;overflow:hidden;background:#050e15}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%}
+.trace-head{position:relative;align-self:start;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;height:36px;padding:6px 20px 0;pointer-events:none;color:var(--green);text-shadow:0 0 5px #040b10}
+.trace-head.pleth{color:var(--blue);border-top:1px solid #1b2e3b;padding-top:3px}
+.trace-head small{font-size:13px;font-weight:450;color:#95adba;letter-spacing:.01em}
+.trace-head b{letter-spacing:.04em}
+#syncTag{font:bold 13px Arial;color:var(--gold);padding:3px 8px;background:#362916;border-radius:5px}
+.vitals{display:grid;grid-template-rows:1.08fr 1fr 1fr;border-left:1px solid #243445;background:#0b141f;padding:0 20px}
+.readout{display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:0;color:var(--green)}
+.readout+.readout{border-top:1px solid #203041}
+.readout.sat{color:var(--blue)}
+.readout.bp{color:var(--gold)}
+.read-top{gap:7px;justify-content:space-between;font-size:15px;font-weight:600}
+.unit{font-weight:450;font-size:13px;opacity:.84}
+.val{display:flex;align-items:center;justify-content:space-between;font-family:"Arial",sans-serif;font-weight:650;letter-spacing:-.04em;line-height:1.03;font-size:clamp(54px,7vh,70px);font-variant-numeric:tabular-nums}
+.val svg{width:26px;height:26px;opacity:.88;margin-right:1px}
+.sat .val{font-size:clamp(46px,6.4vh,60px)}
+.bp .val{font-size:clamp(39px,5.6vh,54px)}
+#heartIcon svg{fill:currentColor;stroke:none;width:23px;transform-origin:center}
+#heartIcon{animation:heartbeat .4s ease-out infinite}
+@keyframes heartbeat{0%{transform:scale(1.09)}40%,100%{transform:scale(.92);opacity:.77}}
+.monitor.zoom{position:fixed;inset:0;height:100dvh;width:100%;z-index:12;border:0;border-radius:0;display:flex;flex-direction:column}
+.monitor.zoom .monitor-body{flex:1;height:auto}
+body.lock{overflow:hidden}
+.stages{padding:23px 28px;justify-content:space-between;gap:17px}
+.step{gap:9px;font-size:15px;font-weight:550;color:#91a1b8}
+.step>span{border:1px solid #344258;background:#141e2c;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1;font-weight:600}
+.step.current{color:var(--mint)}
+.step.current>span{background:var(--mint);border-color:var(--mint);color:#08261e;box-shadow:0 0 0 4px #53e4c20d}
+.step.done>span{background:#15342e;color:var(--mint);border-color:#28534c}
+.step.done svg{width:16px;height:16px;stroke-width:2.5}
+.stages i{flex:1;height:1px;background:#2a3849}
+.stages i.done{background:#2e7769}
+.panel{border:1px solid var(--border);background:var(--panel);border-radius:18px;padding:23px 26px 26px}
+.question-top{margin-bottom:18px}
+.hint-button{color:#b1bfd2;min-height:32px;padding:0 4px;flex:none;gap:7px}
+.hint-button svg{color:var(--gold)}
+.hint-button[aria-expanded=true]{color:var(--gold)}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{display:flex;gap:14px;align-items:center;text-align:left;border:1px solid #2c3d53;background:#172334;border-radius:12px;min-height:64px;font-size:16px;font-weight:500;line-height:1.35;padding:13px 16px}
+.letter,.tickbox{display:grid;place-items:center;flex:none}
+.letter{font-size:14px;height:32px;width:32px;border-radius:8px;background:#223249;border:1px solid #34465e;color:#c6d5e9;font-weight:600}
+.letter svg{height:18px;width:18px}
+.option.right{color:#abf7df;background:#10332d;border-color:#307864}
+.option.right .letter{color:#093229;background:var(--mint);border-color:transparent}
+.option.wrong{background:#301e29;color:#ffb5b9;border-color:#6f3f49}
+.option.wrong .letter{background:#4a2833;color:var(--red);border-color:transparent}
+.option.inactive{opacity:.59}
+.note{border:1px solid #304557;color:#d9e5f2;background:#142739;padding:14px 17px;line-height:1.5;border-radius:12px;font-size:16px}
+.note p+p{margin-top:7px}
+.note.warn{background:#2c261c;color:#ffdaa0;border-color:#534329}
+.note.bad{background:#301e28;color:#ffc1c3;border-color:#693845}
+.note.good{background:#102c2b;color:#b1f4df;border-color:#24524a}
+.note strong{display:block;margin-bottom:3px}
+.note.before{margin-bottom:16px}
+.note.after{margin-top:16px}
+.note .flex{align-items:flex-start}
+.note .flex>svg{margin-top:2px}
+.note .btn{flex:none}
+.explanation{display:grid;gap:16px}
+.case-overview{line-height:1.55;color:#d8e5f4;margin-bottom:18px}
+.case-overview b{color:#f0f6fd}
+.dashboard{display:grid;grid-template-columns:1fr 1.1fr;gap:20px}
+.device{border:1px solid #2d3e53;background:#0c1623;border-radius:13px;padding:16px;display:flex;flex-direction:column;gap:13px}
+.device .row{gap:8px}
+.sync{border-color:#475a72;color:#c2d0e0;font-weight:bold;min-width:130px;letter-spacing:.02em}
+.sync.on{border-color:#95804c;background:#45371f;color:var(--gold)}
+.field{display:flex;align-items:center;gap:10px}
+.field input{font-weight:600;font-size:22px;letter-spacing:-.01em;text-align:center;width:110px;padding:5px;background:#060f19;border:1px solid #3b526c;border-radius:8px;height:44px}
+.presets{display:flex;gap:7px}
+.presets button{flex:1;padding:0 6px;font-size:16px}
+.presets .selected{border-color:var(--mint);background:#14352f;color:var(--mint)}
+button.check{display:flex;align-items:center;gap:10px;font-weight:500;min-height:42px;text-align:left;line-height:1.35;width:100%;border-radius:8px}
+.tickbox{border:1px solid #687f9e;border-radius:6px;width:22px;height:22px;background:#09131f}
+.tickbox svg{width:16px;height:16px;stroke-width:3}
+.check[aria-pressed=true] .tickbox{background:var(--mint);color:#0b2823;border-color:var(--mint)}
+.check:disabled,.device button:disabled,.device input:disabled{opacity:.55}
+.device button:disabled.on,.device .selected:disabled,.device .check[aria-pressed=true]:disabled{opacity:1}
+.charge{background:var(--gold);color:#2c1b05;font-size:16px;font-weight:bold;min-height:46px}
+.charge.ready{color:var(--gold);background:#322a20;border-color:#695530}
+.charge.busy{background:linear-gradient(90deg,#ffdd9d 50%,var(--gold) 0);background-size:200% 100%;animation:fillbar 1.4s linear forwards;opacity:1!important}
+@keyframes fillbar{from{background-position:100%}to{background-position:0}}
+#shock{background:#f45e5c;color:#210504;min-height:52px;font-size:17px;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#shock:disabled{background:#352531;border-color:#69404c;color:#e79ba0;opacity:.72}
+#shock.holding{background:#ffb970}
+#shock svg,.charge svg{stroke-width:2.2}
+.shock-flash{animation:bump .36s ease-out}
+@keyframes bump{from{box-shadow:inset 0 0 70px #ffc36a88;border-color:var(--gold)}to{box-shadow:none}}
+.score{color:var(--mint);font-size:20px;font-weight:700}
+.report{padding:12px 0 4px}
+.report>div{display:grid;grid-template-columns:22px 180px auto;gap:10px;align-items:start;padding:13px 0;border-bottom:1px solid var(--border)}
+.report svg{margin-top:2px}
+.report p{color:#c2d1e3}
+.report .error{color:#ffacb3}
+.report .tip{color:#ffcf87}
+.actions{display:flex;gap:12px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+footer{padding:21px 1px 24px;color:#8498b1;font-size:13px}
+footer svg{width:16px;height:16px}
+footer button{font-size:14px}
+dialog{border:1px solid #34445a;border-radius:18px;color:var(--text);background:var(--panel);width:min(590px,calc(100% - 28px));max-height:88dvh;padding:0;box-shadow:0 24px 80px #0008}
+dialog::backdrop{background:#02060dba;backdrop-filter:blur(4px)}
+dialog>.row{padding:16px 22px;position:sticky;top:0;background:#111b29;z-index:1;border-bottom:1px solid var(--border)}
+#inside{padding:19px 22px 23px}
+#inside h3{margin:18px 0 8px}
+#inside p{margin:9px 0;color:#c6d5e7}
+#inside .check{margin-bottom:10px}
+#inside li{margin-bottom:7px}
+#inside ul,#inside ol{padding-left:22px}
+.scenario-list{display:grid;gap:8px}
+.scenario{display:flex;gap:12px;align-items:center;border-radius:11px;text-align:left;background:#182537;border:1px solid #304157;padding:12px 13px}
+.scenario span:nth-child(2){flex:1}
+.scenario small{display:block;margin-top:3px}
+.scenario.here{border-color:#438675;background:#14312f}
+.scenario .letter{width:34px;height:34px}
+.history{display:grid;gap:9px}
+.history>div{border-bottom:1px solid #2d3b4e;padding:9px 0}
+#inside details{margin:14px 0 4px;background:#0d1622;border-radius:10px;padding:12px 15px}
+summary{cursor:pointer;color:#d8e6f7;font-weight:600}
+#inside details li{margin-top:9px}
+@media(hover:hover){
+.btn:not(:disabled):hover,.icon:not(:disabled):hover,.scenario:hover,.option:not(:disabled):hover{background:#203249;border-color:#4e6887}
+.tabs button:not([aria-pressed=true]):hover,.ghost:not(:disabled):hover{background:#1b2a3c;border-color:transparent;color:#f4f9ff}
+.option:not(:disabled):hover{background:#1b3040;border-color:#57c6b0}
+.option:not(:disabled):hover .letter{background:#224542;color:var(--mint);border-color:#418279}
+.primary:not(:disabled):hover{background:#79f1d4;color:#031814;border-color:transparent}
+.charge:not(:disabled):hover{background:#ffd58d}
+.charge.ready:hover{background:#453422}
+#shock:not(:disabled):hover{background:#ff8583}
+footer button:hover,.check:not(:disabled):hover{color:var(--mint)}
+}
+@media(min-width:901px) and (max-height:810px){
+.top{height:66px}.titlebar{padding:18px 0 16px}.monitor-top{height:50px}.stages{padding:18px 28px}.panel{padding:19px 22px 21px}.option{min-height:58px;padding:10px 14px}.question-top{margin-bottom:15px}.monitor-body{height:clamp(255px,35vh,284px)}.val{font-size:49px}.sat .val{font-size:44px}.bp .val{font-size:37px}
+}
+@media(max-width:960px){
+.wrap{width:calc(100% - 44px)}.tabs button{min-width:116px;padding:0 10px}.nav button{padding:0;min-width:40px}.nav button:last-child{padding:0}.nav span{display:none}.monitor-body{grid-template-columns:minmax(0,1fr) 183px}.vitals{padding:0 16px}.stages{padding:21px 12px;gap:12px}.dashboard{gap:13px}.option{gap:11px;padding:12px}.panel{padding:20px}
+}
+@media(max-width:730px){
+.wrap{width:calc(100% - 28px)}
+.top{height:auto;padding:10px 0 13px;grid-template-columns:1fr auto;row-gap:10px}
+.brand{font-size:20px;gap:8px}.brand svg{width:34px;height:34px}
+.tabs{grid-row:2;grid-column:1/3}.tabs button{flex:1;min-height:36px}
+.titlebar{padding:17px 0 14px}.titlebar .flex{gap:8px}.protocol{font-size:11px;padding:0 6px;line-height:20px}
+h1{font-size:24px}h2{font-size:20px}
+.headtools{gap:6px}
+.headtools button{min-width:37px;min-height:38px}
+#cases{padding:0 9px;gap:6px}
+#cases .chev{display:none}
+.headtools .long{display:none}
+.monitor{border-radius:15px}.monitor-top{height:50px;padding:0 13px;gap:6px}.patient{gap:7px;font-size:14px}.patient .divider{margin:0 2px}.patient>svg{display:none}
+.pulse{font-size:13px;gap:5px}
+.m-controls{gap:0}.m-controls button{min-width:36px;padding:0 6px}.m-controls .rule,.m-controls span{display:none}.m-controls svg{width:18px;height:18px}
+.monitor-body{display:flex;flex-direction:column;height:auto}
+.screen{height:clamp(219px,29vh,285px)}
+.trace-head{height:30px;padding:5px 13px 0;font-size:13px}.trace-head small{font-size:12px}
+.vitals{display:grid;grid-template-rows:1fr;grid-template-columns:1fr .88fr 1.23fr;border:0;border-top:1px solid #223043;padding:11px 0}
+.readout{padding:0 13px;gap:4px}
+.readout+.readout{border:0;border-left:1px solid #253648}
+.read-top{font-size:14px;gap:4px;justify-content:flex-start}.unit{font-size:12px}
+.val,.sat .val,.bp .val{font-size:clamp(30px,6.7vw,40px)}
+.val svg{display:none}#heartIcon svg{display:block;width:17px}
+.stages{padding:18px 3px;gap:5px;align-items:flex-start}
+.step{flex-direction:column;gap:5px;font-size:13px;min-width:56px}
+.step>span{width:26px;height:26px;font-size:13px}
+.stages i{margin:13px -7px 0}.step.current>span{box-shadow:none}
+.panel{border-radius:15px;padding:16px 15px}.question-top{margin-bottom:13px;gap:8px}
+.hint-button span{display:none}.hint-button{min-width:35px;background:#1c293b;border-color:#2d3d53}.hint-button svg{width:19px;height:19px}
+.options,.dashboard{grid-template-columns:1fr;gap:9px}
+.option{min-height:54px;padding:10px 12px;gap:11px;font-size:15px}
+.letter{width:29px;height:29px}
+.note{font-size:15px;padding:12px}
+.note.row{flex-wrap:wrap}.note .primary{width:100%}
+.report>div{grid-template-columns:22px 1fr;gap:6px 9px}.report p{grid-column:2}
+.actions{gap:8px}.actions button{flex:1;padding:0 10px}
+footer{flex-wrap:wrap;gap:12px!important;justify-content:center!important}
+.monitor.zoom .screen{height:auto;flex:1}
+}
+@media(max-width:520px){
+.patient{flex-wrap:wrap;gap:2px 6px;line-height:1.35}.patient .divider{display:none}.patient .pulse{width:100%}.monitor-top{height:61px}.titlebar .protocol{display:none}.nav{gap:0}.titlebar h1{font-size:22px}.readout{padding:0 10px}.unit{font-size:12px}.bp .unit{font-size:11px}.bp .val{font-size:clamp(26px,7.2vw,36px)}.screen{height:216px}.trace-head small{font-size:12px}.stages{padding:16px 1px}.panel h2{font-size:19px}.device{padding:12px}.question-top{margin-bottom:12px}.score{font-size:16px}
+}
+@media(max-width:390px){.wrap{width:calc(100% - 20px)}.titlebar h1{font-size:20px}.headtools{gap:4px}.headtools button{min-width:34px;min-height:35px}#cases{font-size:13px;gap:5px;padding:0 6px}.readout{padding:0 8px}.unit{font-size:11px}.bp .unit{font-size:10px}.monitor-top{padding:0 9px}.patient{font-size:13px}.m-controls button{min-width:32px;padding:0 5px}.step{font-size:12px}.step>span{width:24px;height:24px}.step{min-width:53px}.stages i{margin-top:12px}.panel{padding:13px}.option{padding:10px;font-size:15px}#inside,dialog>.row{padding:15px}.val svg,#heartIcon svg{display:none}}
+@media(max-width:350px){.headtools #mix{display:none}.read-top{font-size:13px}.readout{padding:0 5px}.bp .unit{font-size:10px}.titlebar h1{font-size:19px}.trace-head{padding-left:8px;padding-right:8px}.trace-head small{font-size:11px}.patient{gap:2px 4px}.step{font-size:11px}}
+@media(orientation:landscape) and (max-height:560px){.monitor.zoom .monitor-body{display:grid;grid-template-columns:minmax(0,1fr) 145px}.monitor.zoom .vitals{display:grid;grid-template-rows:1fr 1fr 1fr;grid-template-columns:1fr;border:0;padding:0 8px}.monitor.zoom .readout{border:0}.monitor.zoom .val{font-size:30px}.monitor.zoom .monitor-top{height:50px}.monitor.zoom .screen{height:auto}}
+@media(prefers-reduced-motion:reduce){#heartIcon,.shock-flash,.charge.busy{animation:none}*{transition:none!important}}
+@media(max-width:730px) and (min-height:595px){
+.monitor.driving:not(.zoom){position:sticky;top:0;z-index:4;box-shadow:0 8px 15px #070e16aa}
+.monitor.driving:not(.zoom) .screen{height:136px;grid-template-rows:100% 0}
+.monitor.driving:not(.zoom) .screen canvas{height:216px}
+.monitor.driving:not(.zoom) .pleth,.monitor.driving:not(.zoom) .val svg,.monitor.driving:not(.zoom) #heartIcon,.monitor.driving:not(.zoom) .unit{display:none}
+.monitor.driving:not(.zoom) .vitals{padding:8px 0}
+.monitor.driving:not(.zoom) .readout{flex-direction:row;align-items:center;gap:6px;padding:0 4px}
+.monitor.driving:not(.zoom) .read-top{font-size:13px}
+.monitor.driving:not(.zoom) .val{font-size:clamp(17px,5vw,23px)}
+.monitor.driving:not(.zoom) .monitor-top{height:52px}
+.monitor.driving~.panel :is(input,button){scroll-margin-top:245px}
+}
+@media(max-width:385px){
+.device .sync{min-width:112px;padding-inline:6px;gap:5px;font-size:13px}
+.device .row>b{font-size:14px}
+.device .field input{width:82px}
+}
+@media(max-width:345px){
+.device .row{flex-wrap:wrap}.device{padding:10px}
+.monitor.driving:not(.zoom) .read-top{font-size:12px}
+}
+</style></head><body><div id="app">
+<header>
+<div class="wrap top">
+<div class="brand">
+<svg viewBox="0 0 40 40" aria-hidden="true" fill="none">
+<rect x="1" y="1" width="38" height="38" rx="12" fill="#54e6c3"></rect>
+<path d="M5 21h7l4-11 6 21 4-14 2 4h7" stroke="#092824" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>КардиоСим</div>
+<div class="tabs" role="group" aria-label="Возрастная группа">
+<button class="btn" id="adult" aria-pressed="true"><i data-icon="person"></i>Взрослый</button>
+<button class="btn" id="child" aria-pressed="false"><i data-icon="baby"></i>Ребёнок</button>
+</div>
+<nav class="nav" aria-label="Материалы">
+<button class="btn ghost" id="results" title="Результаты" aria-label="Результаты"><i data-icon="chart"></i><span>Результаты</span></button>
+<button class="btn ghost" id="help" title="Справка" aria-label="Справка"><i data-icon="help"></i><span>Справка</span></button>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<div class="row titlebar">
+<div class="flex"><h1>Кардиоверсия</h1><span id="protocol" class="protocol">ACLS</span></div>
+<div class="headtools">
+<button class="btn" id="cases" aria-label="Выбрать сценарий"><i data-icon="list"></i><span><span class="long">Сценарий </span><span id="caseNumber"></span></span><i data-icon="chev"></i></button>
+<button class="icon" id="mix" title="Случайный сценарий" aria-label="Случайный сценарий"><i data-icon="shuffle"></i></button>
+<button class="icon" id="again" title="Начать сценарий заново" aria-label="Начать сценарий заново"><i data-icon="reset"></i></button>
+</div>
+</div>
+<section class="monitor" id="monitor" aria-label="Монитор пациента">
+<div class="row monitor-top">
+<div class="flex patient"><i data-icon="person"></i><b id="patientName"></b><span class="muted" id="weight"></span><span class="divider"></span><span class="flex pulse" id="pulse">Пульс есть</span></div>
+<div class="flex m-controls">
+<button class="btn ghost" id="pause" title="Остановить развёртку" aria-label="Остановить развёртку"></button>
+<button class="icon ghost" id="sound" aria-label="Включить звук" title="Включить звук"></button>
+<div class="rule"></div>
+<button class="icon ghost" id="zoom" aria-label="Развернуть монитор" title="Развернуть монитор"></button>
+</div>
+</div>
+<div class="monitor-body">
+<div class="screen">
+<canvas id="strip" role="img" aria-label="Динамическая ЭКГ во втором отведении и кривая пульсоксиметрии"></canvas>
+<div class="trace-head"><div class="flex"><b>ЭКГ II</b><span id="syncTag" hidden="">SYNC</span></div><small>25 мм/с &nbsp;·&nbsp; 10 мм/мВ</small></div>
+<div class="trace-head pleth"><b>Плетизмограмма</b></div>
+</div>
+<div class="vitals">
+<div class="readout"><div class="read-top">ЧСС <span class="unit">уд/мин</span></div><div class="val"><span id="rate"></span><span id="heartIcon"><i data-icon="heart"></i></span></div></div>
+<div class="readout sat"><div class="read-top">SpO₂ <span class="unit">%</span></div><div class="val"><span id="sat"></span><i data-icon="oxygen"></i></div></div>
+<div class="readout bp"><div class="read-top">АД <span class="unit">мм рт. ст.</span></div><div class="val"><span id="pressure"></span></div></div>
+</div>
+</div>
+</section>
+<nav id="steps" class="stages" aria-label="Этапы сценария"></nav>
+<section id="work" class="panel" aria-live="polite" aria-atomic="false"></section>
+</main>
+<footer class="wrap row">
+<div class="flex"><i data-icon="book"></i><span>Учебная симуляция · AHA 2025</span></div>
+<button id="offline" class="flex" title="Скачать тренажёр для работы без интернета"><i data-icon="download"></i>Скачать для занятий</button>
+</footer>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="row"><h2 id="modalTitle"></h2><button class="icon ghost" id="close" aria-label="Закрыть"><i data-icon="x"></i></button></div><div id="inside"></div></dialog>
+</div><script id="logic">
+'use strict';
+const $=id=>document.getElementById(id);
+const original=$('app').outerHTML;
+const icons={
+person:'<circle cx="12" cy="7" r="4"/><path d="M4.5 21v-2a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v2"/>',
+baby:'<path d="M3.5 10a8.6 8.6 0 0 1 17 0 2.2 2.2 0 0 1 0 4.4 8.8 8.8 0 0 1-17 0 2.2 2.2 0 0 1 0-4.4ZM12 3c-3 0-3 4 0 4 1 0 1.6-.6 1.7-1.1M8.7 11.2h.1m6.4 0h.1M9.4 15.4a4 4 0 0 0 5.2 0"/>',
+chart:'<path d="M4 4v16h17M9 15v-4m5 4V5m5 10V8"/>',
+help:'<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2M12 17h.01"/>',
+list:'<path d="M8.5 6H21M8.5 12H21M8.5 18H21M3 6h.6M3 12h.6M3 18h.6"/>',
+chev:'<path d="m6 9 6 6 6-6"/>',
+shuffle:'<path d="M3 6h2c6 0 7 12 14 12h2m-3-3 3 3-3 3M3 18h2c2.5 0 4-2 5-3.5M14 9c1-1.7 2.3-3 5-3h2m-3-3 3 3-3 3"/>',
+reset:'<path d="M3 4v6h6M3.4 10a9 9 0 1 1 1.3 7"/>',
+sound:'<path d="M3 9h4l5-5v16l-5-5H3zM15.8 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>',
+mute:'<path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/>',
+pause:'<rect x="5" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="15" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/>',
+play:'<path fill="currentColor" d="M6 5a.8.8 0 0 1 1.3-.7l12 7a.8.8 0 0 1 0 1.4l-12 7A.8.8 0 0 1 6 19Z"/>',
+expand:'<path d="M9 3H4a1 1 0 0 0-1 1v5m12-6h5a1 1 0 0 1 1 1v5M3 15v5a1 1 0 0 0 1 1h5m12-6v5a1 1 0 0 1-1 1h-5"/>',
+shrink:'<path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/>',
+heart:'<path d="M12 21 3 12C-3 5 6-2 12 5c6-7 15 0 9 7Z"/>',
+oxygen:'<path d="M12 3c-1 3-7 8-7 12a7 7 0 0 0 14 0c0-4-6-9-7-12ZM9 15c.3 1.7 1.2 2.4 2.6 2.8"/>',
+book:'<path d="M12 6C9 4 6 3.5 2 4v15a14 14 0 0 1 10 1 14 14 0 0 1 10-1V4c-4-.5-7 0-10 2Zm0 0v14"/>',
+download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+bulb:'<path d="M9 17c0-4-4-4.2-4-9a7 7 0 1 1 14 0c0 4.8-4 5-4 9Zm1 4h4"/>',
+check:'<path d="m4 12 5 5L20 6"/>',x:'<path d="m6 6 12 12M6 18 18 6"/>',
+bolt:'<path d="M14 2 4 14h7l-1 8 10-12h-7Z"/>',
+wave:'<path d="M2 13h5l3-10 4 18 3-12 2 4h3"/>',
+info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9h.01"/>'
+};
+function icon(name,cls=''){return '<svg aria-hidden="true" class="'+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>'}
+document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon,el.dataset.icon==='chev'?'chev':''));
+const groups=[
+[
+{who:'Мужчина, 54 года',kg:82,type:'svt',hr:192,bp:'78/46',sat:96,action:'sync',story:'Сердцебиение началось внезапно 15 минут назад. Пациент заторможен, покрыт холодным потом. Пульс частый, слабый. После введения аденозина по протоколу приступ сохраняется.',why:'Гипотензия и острое нарушение сознания возникли на фоне устойчивой СВТ. Аденозин не помог. Показана срочная синхронизированная кардиоверсия.',after:[84,'116/74']},
+{who:'Женщина, 62 года',kg:74,type:'vt',hr:180,bp:'72/40',sat:94,action:'sync',story:'В анамнезе инфаркт миокарда. Внезапно возникли давящая боль за грудиной и резкая слабость. На сонной артерии определяется слабый пульс. Конечности холодные.',why:'На фоне регулярной ширококомплексной тахикардии возникли гипотензия, признаки шока и ишемическая боль. При сохранённом пульсе и мономорфном ритме нужна срочная синхронизированная кардиоверсия.',after:[88,'108/68']},
+{who:'Женщина, 29 лет',kg:58,type:'svt',hr:186,bp:'122/76',sat:99,action:'vagal',story:'Внезапное сердцебиение в течение 8 минут. Сознание ясное, кожа тёплая. Боли в груди, одышки и признаков шока нет. Лечение ещё не проводилось.',why:'При регулярной узкокомплексной тахикардии без признаков нестабильности сначала используют вагусные приёмы и при необходимости аденозин по протоколу.'},
+{who:'Мужчина, 71 год',kg:90,type:'af',hr:168,bp:'76/48',sat:95,action:'sync',story:'Внезапные перебои в работе сердца. Одновременно появились спутанность сознания и холодный пот. Пульс нерегулярный, слабый. Нет признаков предвозбуждения или другой очевидной причины шока.',why:'Фибрилляция предсердий с частым желудочковым ответом вызвала гемодинамическую нестабильность. Требуется немедленная синхронизированная кардиоверсия.',after:[92,'112/72']},
+{who:'Мужчина, 35 лет',kg:77,type:'sin',hr:126,bp:'106/68',sat:98,action:'cause',story:'Два дня рвота и диарея. Сухость во рту, жажда. Пульс учащался постепенно. Пациент в сознании, отвечает на вопросы. Нет боли в груди или одышки.',why:'Синусовая тахикардия, вероятно, компенсирует потерю жидкости. Нужно оценить степень обезвоживания и лечить причину. Электрическая кардиоверсия не показана.'},
+{who:'Мужчина, 58 лет',kg:85,type:'vt',hr:158,bp:'124/80',sat:97,action:'consult',story:'Перенёс инфаркт миокарда. В течение пяти минут отмечает сердцебиение. Пульс отчётливый. Сознание ясное, признаков шока, ишемической боли и острой сердечной недостаточности нет.',why:'Регулярная мономорфная ширококомплексная тахикардия с пульсом требует непрерывного мониторинга и срочной консультации. Пока пациент стабилен, возможна антиаритмическая терапия по протоколу.'}
+],
+[
+{who:'Мальчик, 5 лет',kg:20,type:'svt',hr:222,bp:'64/36',sat:95,action:'sync',story:'Внезапно пожаловался на сердцебиение, стал вялым. Кисти холодные, капиллярное наполнение 5 секунд, центральный пульс слабый. Быстрого в/в или в/к доступа нет. Электроды уже рядом.',why:'У ребёнка с вероятной СВТ есть гипотензия и нарушение перфузии. При отсутствии быстрого сосудистого доступа не задерживайте синхронизированную кардиоверсию ради введения аденозина.',after:[106,'98/62']},
+{who:'Девочка, 10 лет',kg:32,type:'vt',hr:204,bp:'68/40',sat:94,action:'sync',repeat:true,story:'Внезапно возникли сердцебиение и головокружение. Девочка сонлива, на вопросы отвечает с трудом. Центральный пульс определяется, капиллярное наполнение 5 секунд.',why:'Широкие комплексы и признаки шока при сохранённом пульсе требуют срочной синхронизированной кардиоверсии. Уточнение механизма аритмии не должно задерживать помощь.',after:[94,'104/66']},
+{who:'Мальчик, 8 мес.',kg:8,type:'svt',hr:252,bp:'56/30',sat:95,action:'sync',repeat:true,story:'Внезапно перестал есть, побледнел. Вялый, мраморность кожи, капиллярное наполнение 5 секунд. Пульс на плечевой артерии слабый. Аденозин по протоколу не купировал приступ.',why:'У младенца вероятная СВТ с гипотензией и признаками шока. При сохранённом пульсе и неэффективности аденозина требуется синхронизированная кардиоверсия.',after:[132,'86/54']},
+{who:'Девочка, 7 лет',kg:24,type:'svt',hr:198,bp:'108/66',sat:99,action:'vagal',story:'Сердцебиение началось внезапно. Ребёнок разговаривает, в сознании. Конечности тёплые, капиллярное наполнение менее 2 секунд. Нет одышки. Вагусные приёмы не проводились.',why:'Признаков сердечно-лёгочной недостаточности нет. При вероятной СВТ сначала применяют соответствующие возрасту вагусные приёмы, затем при необходимости аденозин по протоколу.'},
+{who:'Мальчик, 3 года',kg:14,type:'sin',hr:144,bp:'96/58',sat:98,action:'cause',story:'Температура 39,1 °C. Ребёнок плачет, частота пульса меняется и снижается при успокоении. Контакт сохранён, конечности тёплые, капиллярное наполнение менее 2 секунд.',why:'Постепенное учащение ритма и нормальные зубцы P при лихорадке характерны для синусовой тахикардии. Найдите и лечите причину, повторно оценивайте состояние.'},
+{who:'Девочка, 11 лет',kg:38,type:'vt',hr:172,bp:'112/70',sat:98,action:'consult',story:'Внезапное сердцебиение. Девочка в сознании, разговаривает, пульс хорошего наполнения. Нет гипотензии, одышки или признаков шока. Детский кардиолог доступен для консультации.',why:'При стабильной ширококомплексной тахикардии у ребёнка до антиаритмической терапии требуется консультация эксперта. При ухудшении перфузии срочно пересмотрите тактику.'}
+]];
+const names={svt:'Наджелудочковая тахикардия (СВТ)',vt:'Мономорфная ЖТ с пульсом',af:'Фибрилляция предсердий',sin:'Синусовая тахикардия',poly:'Полиморфная желудочковая тахикардия'};
+const shortNames={svt:'СВТ',vt:'Возможная мономорфная ЖТ',af:'Фибрилляция предсердий',sin:'Синусовая тахикардия'};
+const treatments={sync:'Срочная синхронизированная кардиоверсия',vagal:'Вагусные приёмы под мониторингом',cause:'Лечение причины синусовой тахикардии',consult:'Мониторинг и консультация специалиста до выбора препарата',defib:'Немедленный несинхронизированный разряд',wait:'Только наблюдение до госпитализации'};
+const storageKey='cardio-sim-history-v1';
+let historyList=[],canStore=true;
+try{const stored=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(stored))historyList=stored.filter(h=>Number.isInteger(h.m)&&Number.isInteger(h.i)&&groups[h.m]?.[h.i]&&[h.total,h.first,h.hints,h.shocks,h.when].every(Number.isFinite)).slice(0,100)}catch{canStore=false}
+function saveHistory(){try{localStorage.setItem(storageKey,JSON.stringify(historyList));canStore=true}catch{canStore=false}}
+const shuffle=arr=>{let a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=n=>String(n).replace('.',',');
+let mode=0,index=0,c,state,paused=false,zoom=false,sound=false,context,chargeTimer,hold=null;
+function freshDevice(){return {sync:false,markers:false,energy:'',phase:'empty',clear:false,issue:''}}
+function start(m,i){
+ clearTimeout(chargeTimer);hold=null;paused=false;mode=m;index=i;c=groups[m][i];
+ state={phase:'rhythm',round:1,log:[],shocks:[],device:freshDevice(),hint:false,after:false,dirty:false,question:null,solved:false,missed:[],wrong:'',current:null};
+ if(zoom)toggleZoom();if($('modal').open)$('modal').close();
+ $('adult').setAttribute('aria-pressed',String(!mode));$('child').setAttribute('aria-pressed',String(!!mode));
+ $('caseNumber').textContent=(i+1)+' из '+groups[m].length;
+ $('protocol').textContent=mode?'PALS':'ACLS';
+ $('patientName').textContent=c.who;$('weight').textContent='· '+c.kg+' кг';
+ resetTrace();readings();buttons();show('rhythm');window.scrollTo(0,0);
+}
+function readings(){
+ let post=state.after,waiting=state.phase==='checkup',rate=post?c.after[0]:c.hr;
+ $('rate').textContent=rate;$('sat').textContent=post?98:c.sat;
+ $('pressure').textContent=waiting?'—/—':post?c.after[1]:c.bp;
+ $('pulse').classList.toggle('wait',waiting);$('pulse').textContent=waiting?'Проверить пульс':'Пульс есть';
+ $('heartIcon').style.animationDuration=60/rate+'s';$('heartIcon').style.animationPlayState=paused?'paused':'running';
+ $('syncTag').hidden=!state.device.sync;
+}
+function buttonLabel(id,label,content){let b=$(id);b.title=label;b.setAttribute('aria-label',label);b.innerHTML=content}
+function buttons(){
+ buttonLabel('pause',paused?'Продолжить развёртку':'Остановить развёртку',icon(paused?'play':'pause')+'<span>'+(paused?'Пуск':'Пауза')+'</span>');
+ $('pause').classList.toggle('active',paused);$('pause').disabled=['charging','ready'].includes(state.device.phase)||!!hold;
+ buttonLabel('sound',sound?'Выключить звук':'Включить звук',icon(sound?'sound':'mute'));
+ buttonLabel('zoom',zoom?'Свернуть монитор':'Развернуть монитор',icon(zoom?'shrink':'expand'));
+}
+function toggleZoom(){
+ zoom=!zoom;$('monitor').classList.toggle('zoom',zoom);document.body.classList.toggle('lock',zoom);
+ document.querySelector('header').inert=zoom;document.querySelector('footer').inert=zoom;
+ for(const el of [document.querySelector('.titlebar'),$('steps'),$('work')])el.inert=zoom;
+ buttons();$('zoom').focus({preventScroll:true});
+}
+$('zoom').onclick=toggleZoom;
+$('pause').onclick=()=>{paused=!paused;buttons();readings()};
+function tone(hz=880,duration=.055,volume=.035){
+ if(!sound||!context||document.hidden||$('modal').open)return;
+ const a=context,o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.frequency.value=hz;o.connect(g);g.connect(a.destination);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(volume,t+.005);g.gain.exponentialRampToValueAtTime(.00001,t+duration);o.start(t);o.stop(t+duration+.005)
+}
+$('sound').onclick=async()=>{
+ try{if(!context)context=new (window.AudioContext||window.webkitAudioContext)();await context.resume();sound=!sound;buttons();if(sound)tone()}
+ catch{sound=false;buttons();$('sound').title='Устройство не поддерживает звук';$('sound').disabled=true}
+};
+// Each event is timed to an R peak. The same clock drives the ECG, pleth and SYNC.
+const canvas=$('strip'),ctx=canvas.getContext('2d'),grid=document.createElement('canvas');
+let width=0,height=0,density=1,speed=180,split=0,now=0,beats=[],sequence=0,lastFrame=0,lastDraw=0,impulses=[];
+const rrAf=[.74,1.37,.82,.91,1.1,.71,1.08,1.53,.76,.95,1.16,.87];
+function extendBeats(){
+ while(beats[beats.length-1].t<now+2){
+  const type=state.after?'nsr':c.type;
+  let dt=60/(state.after?c.after[0]:c.hr);
+  if(type==='af')dt*=rrAf[sequence%rrAf.length];
+  if(type==='sin'||type==='nsr')dt*=1+(type==='sin'?.063:.022)*Math.sin(sequence*1.17);
+  beats.push({t:beats[beats.length-1].t+dt,type});sequence++;
+ }
+ while(beats.length>3&&beats[1].t<now-32)beats.shift()
+}
+function resetTrace(){
+ now=0;sequence=0;impulses=[];beats=[{t:-32,type:c.type}];extendBeats();lastFrame=performance.now();resize()
+}
+function resize(){
+ let rect=canvas.getBoundingClientRect();width=Math.round(rect.width);height=Math.round(rect.height);
+ if(width<1||height<1)return;
+ density=Math.min(devicePixelRatio||1,2.5);
+ grid.width=canvas.width=Math.round(width*density);grid.height=canvas.height=Math.round(height*density);
+ ctx.setTransform(density,0,0,density,0,0);
+ split=height*.63;
+ speed=Math.min(Math.max(width/4.55,125),Math.max(110,(split*.64-39)/.41),275);
+ const g=grid.getContext('2d');g.setTransform(density,0,0,density,0,0);g.fillStyle='#050e15';g.fillRect(0,0,width,height);
+ const cell=speed/25;
+ for(let major=0;major<2;major++){
+  g.strokeStyle=major?'#14292e':'#0c1b22';g.lineWidth=major?.88:.64;g.beginPath();
+  for(let i=0;i*cell<width;i++)if(+(i%5===0)===major){g.moveTo(i*cell,0);g.lineTo(i*cell,height)}
+  for(let i=0;i*cell<height;i++)if(+(i%5===0)===major){g.moveTo(0,i*cell);g.lineTo(width,i*cell)}
+  g.stroke()
+ }
+ if(beats.length)draw();
+}
+function gauss(x,m,s){const d=(x-m)/s;return Math.abs(d)>4?0:Math.exp(-d*d*.5)}
+function ecg(b,n,t){
+ let u=t-b.t,v=t-n.t,rr=n.t-b.t;
+ let val=.016*Math.sin(t*3.9)+.005*Math.sin(38*t)+.002*Math.sin(t*121);
+ if(b.type==='vt'){
+  const scale=mode?.90:1;
+  val+=.95*gauss(u,0,.036*scale)+.94*gauss(v,0,.036*scale)-.22*gauss(v,-.06*scale,.015*scale)
+    -.50*gauss(u,.063*scale,.023*scale)+.09*gauss(u,.096*scale,.018*scale)-.32*gauss(u,Math.min(.17,rr*.53),.046*scale);
+  return val
+ }
+ if(b.type==='af')val+=.024*Math.sin(t*42.3)+.018*Math.cos(t*56)+.008*Math.sin(t*73);
+ const wide=b.type==='nsr'||b.type==='sin';
+ if(wide)val+=.145*gauss(v,-Math.min(.16,rr*.28),Math.min(.025,rr*.047));
+ const scale=mode?.84:1;
+ val+=1.025*(gauss(u,0,.009*scale)+gauss(v,0,.009*scale))
+   -.14*gauss(v,-.019*scale,.006*scale)-.265*gauss(u,.021*scale,.008*scale);
+ const tp=Math.min(wide?.26:.19,rr*(wide?.42:.54));
+ val+=(wide?.31:.23)*gauss(u,tp,Math.min(.052,rr*.103));
+ if(b.type==='svt')val-=.045*gauss(u,.066,.011);
+ return val
+}
+function pleth(u,t){
+ const waveform=(u<.18?.5-.5*Math.cos(Math.PI*u/.18):Math.exp(-3.5*(u-.18)))+.115*gauss(u,.55,.078)-.09*gauss(u,.45,.038);
+ return waveform*(.94+.06*Math.sin(t*3.4))*(1-Math.max(0,(u-.84)/.16))+.05*Math.sin(2.8*t)
+}
+function draw(){
+ if(!width||!height||!beats.length)return;
+ const w=width,h=height,end=w-9,begin=now-end/speed,mv=speed*.4;
+ const baseline=split*.64+7,basePleth=h-12,amp=(h-split-45)*.90;
+ ctx.drawImage(grid,0,0,w,h);
+ ctx.lineCap='round';ctx.lineJoin='round';
+ const delays=mode?.12:.16;
+ for(let ch=0;ch<2;ch++){
+  ctx.save();ctx.beginPath();ctx.rect(0,ch?split:0,w,ch?h-split:split);ctx.clip();
+  let pos=0,y=0;const color=ch?'#42d8ff':'#53f5a5';
+  ctx.beginPath();
+  const points=Math.ceil(end*(density>1.6?1.8:1.35));
+  for(let j=0;j<=points;j++){
+   let x=j*end/points,t=begin+x/speed-(ch?delays:0);
+   while(pos<beats.length-2&&beats[pos+1].t<=t)pos++;
+   let b=beats[pos],n=beats[pos+1];
+   if(ch){y=basePleth-amp*pleth((t-b.t)/(n.t-b.t),t)}
+   else{
+    let val=ecg(b,n,t);
+    for(const impulse of impulses){
+     const u=t-impulse;if(u>=0&&u<.27)val=1.8*Math.cos(u*176)*Math.exp(-22*u)
+    }
+    y=baseline-mv*val
+   }
+   if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)
+  }
+  ctx.lineWidth=ch?1.9:2.15;ctx.strokeStyle=color;ctx.shadowColor=ch?'#1dbcf367':'#35ec9266';ctx.shadowBlur=4*density;ctx.stroke();
+  ctx.beginPath();ctx.arc(end,y,2.8,0,Math.PI*2);ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=8*density;ctx.fill();ctx.restore()
+ }
+ if(state.device.sync){
+  ctx.fillStyle='#ffcd68';
+  for(let b of beats){
+   const x=(b.t-begin)*speed;if(x<0||x>end)continue;
+   const y=Math.max(width<500?38:40,baseline-mv*(b.type==='vt'?.95:1.01)-6);
+   ctx.beginPath();ctx.moveTo(x-4.8,y-7);ctx.lineTo(x+4.8,y-7);ctx.lineTo(x,y);ctx.closePath();ctx.fill()
+  }
+ }
+}
+function runFrame(tm){
+ const dt=Math.min(.09,Math.max(0,(tm-lastFrame)/1000));lastFrame=tm;
+ if(!paused&&!document.hidden){
+  let prev=now;now+=dt;extendBeats();
+  let r=beats.find(b=>b.t>prev&&b.t<=now);
+  if(r){
+   if(hold&&r.t>hold.start)deliver(r.t);
+   else tone(state.after?780:900,.056,.028)
+  }
+  if(tm-lastDraw>1000/49){draw();lastDraw=tm}
+ }
+ requestAnimationFrame(runFrame)
+}
+new ResizeObserver(resize).observe(canvas);
+function rhythmWhy(){
+ const limit=mode?'У ребёнка широкий QRS превышает 0,09 с.':'У взрослого широкий QRS составляет 0,12 с и более.';
+ const text={
+  svt:'Интервалы R–R почти одинаковые, QRS узкие, нормальные P перед ними не видны. Наиболее вероятна пароксизмальная СВТ.',
+  vt:'Комплексы QRS широкие, одинаковой формы, ритм регулярный. '+limit+' В сценарии смоделирована ЖТ. По одному отведению нельзя исключить СВТ с аберрантным проведением.',
+  af:'Нерегулярные интервалы R–R, узкие комплексы QRS, отчётливых повторяющихся P нет. Картина характерна для фибрилляции предсердий с частым желудочковым ответом.',
+  sin:'Перед каждым узким QRS виден зубец P одинаковой формы. Интервалы R–R немного меняются. Это характерно для синусовой тахикардии.'
+ };
+ return text[c.type]
+}
+function calc(){
+ if(!mode){const j=c.type==='af'?200:100;return {lo:j,hi:j,text:j+' Дж',explain:(j===200?'При фибрилляции предсердий':'При '+(c.type==='vt'?'мономорфной ЖТ':'регулярной узкокомплексной СВТ'))+' в этом сценарии AHA 2025 начальная энергия составляет '+j+' Дж.'}}
+ const repeat=state.round===2;
+ return {lo:c.kg*(repeat?2:.5),hi:c.kg*(repeat?2:1),text:repeat?c.kg*2+' Дж':fmt(c.kg*.5)+'–'+c.kg+' Дж',explain:repeat?'После неэффективного разряда по PALS выберите 2 Дж/кг. При массе '+c.kg+' кг это '+(c.kg*2)+' Дж.':'По PALS начальная энергия 0,5–1 Дж/кг. При массе '+c.kg+' кг допустимо '+fmt(c.kg/2)+'–'+c.kg+' Дж.'}
+}
+function makeQuestion(key){
+ let q={};
+ if(key==='rhythm'){
+  let ids=['svt','vt','sin',mode?'poly':'af'];
+  q={label:'Ритм',title:'Какой ритм на мониторе?',tip:'Сравните интервалы R–R, ширину и форму QRS. Есть ли перед каждым комплексом одинаковый зубец P? Можно остановить развёртку и увеличить монитор.',options:ids.map(id=>[id,id==='vt'?(mode?'Ширококомплексная тахикардия, возможна ЖТ':'Мономорфная ЖТ с пульсом'):names[id]]),answer:c.type,explain:rhythmWhy()};
+ }else if(key==='decision'){
+  const choices=['sync','defib',c.action==='sync'?(c.type==='svt'?'vagal':'consult'):c.action,c.action==='cause'?'vagal':c.action==='vagal'?'wait':'cause'];
+  q={label:'Тактика',title:'Какова ваша тактика сейчас?',context:'<b>'+shortNames[c.type]+'.</b> '+c.story+' АД '+c.bp+' мм рт. ст.',tip:'Наличие пульса подтверждено при осмотре. Оцените АД, сознание и перфузию. Установите, вызваны ли нарушения самой тахиаритмией.'+(mode?'':' Учитывайте также ишемическую боль и острую сердечную недостаточность.'),options:choices.map(id=>[id,treatments[id]]),answer:c.action,explain:c.why};
+ }else if(key==='prepare'){
+  q={label:'Подготовка',title:'Как подготовиться к разряду?',context:'Пульс сохранён. Команда проводит первичную оценку и поддерживает дыхание. Дефибриллятор готов к работе.',tip:'Учтите болезненность процедуры, риск ухудшения гемодинамики и срочность вмешательства.',answer:'safe',
+   options:[['safe','Наложить электроды, подготовить дыхательное оборудование. По возможности провести седацию без задержки разряда'],['delay','Отложить разряд до глубокой седации и интубации во всех случаях'],['awake','Не рассматривать седацию даже при ясном сознании и наличии времени'],['ecg','Ждать регистрации ЭКГ в 12 отведениях, даже если состояние ухудшается']],
+   explain:'Электроды подходящего размера установлены на сухую кожу и не соприкасаются. Проверьте мониторинг, готовность к вентиляции и аспирации. Седацию проводят по показаниям с учётом риска гипотензии, без задержки срочной кардиоверсии.'};
+ }else if(key==='stable'){
+  const variants={
+   vagal:['Что делать, если вагусные приёмы не помогли?','Ритм по-прежнему регулярный, QRS узкие. Гемодинамика стабильна, сосудистый доступ есть, противопоказаний к аденозину нет.','Ввести аденозин по протоколу под контролем ЭКГ','При устойчивой регулярной СВТ после неудачи вагусных приёмов показан аденозин по протоколу. Повторно оценивайте перфузию и готовность к кардиоверсии.'],
+   cause:['Что нужно сделать дальше?','Сохраняется синусовая тахикардия. '+(mode?'Ребёнок лихорадит.':'Есть признаки потери жидкости.'),'Оценить ABCDE, уточнить причину и начать её коррекцию','Синусовая тахикардия может быть компенсаторной. Оцените дыхание и кровообращение, лечите причину и отслеживайте динамику.'],
+   consult:['Что делать при резком ухудшении?','В ходе наблюдения АД резко снизилось до '+c.bp+' мм рт. ст., сознание нарушено. Мономорфная тахикардия сохраняется, пульс есть. Ухудшение связано с аритмией.','Выполнить срочную синхронизированную кардиоверсию','Теперь есть гипотензия и нарушение сознания, вызванные тахиаритмией. Нужна срочная синхронизированная кардиоверсия.']
+  };
+  const [title,context,good,why]=variants[c.action];
+  q={label:'Следующее действие',title,context,tip:c.action==='consult'?'Определите, сохраняется ли стабильность пациента.':'Учитывайте механизм тахикардии и текущее состояние пациента.',answer:'correct',explain:why,options:[['correct',good],['watch','Прекратить мониторинг и завершить осмотр'],['shock',c.action==='consult'?'Ждать консультации, несмотря на падение АД':'Немедленно выполнить синхронизированный разряд'],['unsync','Выполнить дефибрилляцию без синхронизации']]};
+ }else if(key==='evaluate'){
+  q={label:'Оценка после разряда № '+state.round,title:'Как оценить результат и что делать дальше?',context:state.after?'Пульс отчётливый. Перфузия улучшается. Повторное АД и ЭКГ отображены на мониторе.':'Центральный пульс остаётся слабым. Сознание и перфузия не улучшились. Повторное АД и ЭКГ отображены на мониторе.',tip:'Сравните частоту и форму комплексов, наличие P, пульс, давление и признаки перфузии до и после разряда.',answer:state.after?'success':'repeat',
+   options:[['success','Восстановился синусовый ритм. Повторить ABCDE, продолжить мониторинг и снять ЭКГ в 12 отведениях'],['repeat','Сохраняется нестабильная тахикардия с пульсом. Подготовить повторную синхронизированную кардиоверсию'],['cpr','Пульса нет. Начать СЛР'],['stop','Прекратить наблюдение сразу после разряда']],
+   explain:state.after?'Синусовый ритм восстановлен, перфузия улучшается. Повторите ABCDE, зарегистрируйте ЭКГ в 12 отведениях, ищите причину аритмии. Продолжайте мониторинг и организуйте дальнейшую помощь.':'Тахикардия и признаки шока сохраняются. Пульс есть. Повторите кардиоверсию с увеличением энергии по PALS. На этом приборе после разряда SYNC отключился.'};
+ }
+ q.options=shuffle(q.options);return q
+}
+function mistake(id){
+ const k=state.phase;
+ if(k==='rhythm'){
+  if(id==='poly')return 'При полиморфной ЖТ форма и направление широких комплексов меняются от удара к удару. Сравните соседние комплексы.';
+  if(id==='vt')return 'Для ЖТ характерны широкие комплексы QRS. Оцените их длительность по сетке. Маленькая клетка по горизонтали соответствует 0,04 с.';
+  if(id==='sin')return 'Для синусового ритма ищите одинаковые зубцы P перед каждым QRS. Проследите несколько циклов.';
+  if(id==='af')return 'При фибрилляции предсердий интервалы R–R нерегулярны, нет повторяющихся зубцов P. Сравните расстояния между комплексами.';
+  return 'Для пароксизмальной СВТ с узкими комплексами характерен регулярный ритм без отчётливых нормальных P. Проверьте ширину QRS и регулярность.'
+ }
+ if(k==='decision'){
+  if(id==='defib')return 'У пациента есть пульс, ритм допускает синхронизацию. Несинхронизированный разряд может попасть на зубец T и вызвать фибрилляцию желудочков.';
+  if(id==='sync')return c.action==='cause'?'При синусовой тахикардии оцените, что вызвало учащение пульса. Разряд не устранит причину.':'Сейчас нет признаков нестабильности, вызванной аритмией. Подумайте о первом действии при таком ритме.';
+  if(c.action==='sync')return 'У пациента появились признаки шока или нарушения сознания из-за устойчивой аритмии. Отсрочка электрической терапии опасна.';
+  return 'Сопоставьте ширину QRS, наличие зубцов P и состояние гемодинамики. Пациент нуждается в оценке и наблюдении.'
+ }
+ if(k==='prepare')return id==='awake'?'Процедура болезненна. Если состояние и время позволяют, рассмотрите седацию и подготовьтесь к поддержке дыхания.':'Диагностика и подготовка не должны задерживать срочную кардиоверсию. Оцените риск ухудшения во время ожидания.';
+ if(k==='stable')return c.action==='consult'?'На этом этапе состояние изменилось. Есть признаки шока, при этом пульс сохраняется и возможна синхронизация.':'Показаний к немедленному разряду нет. Продолжайте мониторинг и выберите лечение с учётом механизма тахикардии.';
+ if(id==='cpr')return 'При повторном осмотре пульс определяется. Сверьте результат проверки и ритм на мониторе.';
+ if(id==='stop')return 'После разряда повторная оценка и мониторинг обязательны даже при улучшении состояния.';
+ return state.after?'Частота снизилась, видны зубцы P, гемодинамика улучшилась. Повторный разряд сейчас не показан.':'Ритм не изменился. Слабый пульс, гипотензия и нарушение перфузии сохраняются.'
+}
+function track(label){return {label,errors:[],hint:false,selected:'',explain:''}}
+function show(key){
+ state.phase=key;$('monitor').classList.toggle('driving',key==='device');state.solved=false;state.missed=[];state.wrong='';state.hint=false;
+ if(key==='stable'&&c.action==='consult'){
+  c={...c,bp:mode?'66/38':'74/42',sat:94,after:mode?[98,'104/66']:[86,'112/70']};
+ }
+ state.question=['rhythm','decision','prepare','stable','evaluate'].includes(key)?makeQuestion(key):null;
+ state.current=track(state.question?.label||(key==='device'?'Разряд № '+state.round:'Проверка'));
+ readings();buttons();renderSteps();
+ if(state.question)renderQuestion();
+ else if(key==='device')renderDevice();
+ else if(key==='checkup')checkup();
+ else if(key==='finish')finish();
+}
+function renderSteps(){
+ const stage=state.phase==='rhythm'?0:state.phase==='decision'?1:state.phase==='finish'?3:2;
+ $('steps').innerHTML=['Ритм','Тактика','Действия','Разбор'].map((v,i)=>
+   (i?'<i class="'+(stage>=i?'done':'')+'"></i>':'')+'<div '+(i===stage?'aria-current="step"':'')+' class="step '+(i===stage?'current':i<stage?'done':'')+'"><span>'+(i<stage?icon('check'):i+1)+'</span>'+v+'</div>').join('')
+}
+function qHeader(title,tip){
+ return '<div class="row question-top"><h2>'+title+'</h2>'+(tip?'<button id="hint" class="btn ghost hint-button" aria-label="Подсказка" aria-expanded="'+state.hint+'">'+icon('bulb')+'<span>Подсказка</span></button>':'')+'</div>'+(tip&&state.hint?'<div class="note warn before">'+tip+'</div>':'')
+}
+function showHint(){
+ state.hint=!state.hint;state.current.hint=true;state.dirty=true;
+ if(state.phase==='device')renderDevice();else renderQuestion()
+}
+function reveal(el){
+ if(!el||zoom)return;
+ requestAnimationFrame(()=>{if(!el.isConnected)return;const r=el.getBoundingClientRect();if(r.bottom>innerHeight-12||r.top<0)el.scrollIntoView({block:'nearest',behavior:'instant'})})
+}
+function bringWork(){let top=$('work').getBoundingClientRect().top;if(top<0||top>innerHeight*.72)$('steps').scrollIntoView({block:'start'})}
+function renderQuestion(){
+ const q=state.question;
+ const ops=q.options.map(([id,txt],i)=>{
+  const good=state.solved&&id===q.answer,wrong=state.missed.includes(id);
+  return '<button class="option '+(good?'right':wrong?'wrong':state.solved?'inactive':'')+'" data-answer="'+id+'" '+(state.solved||wrong?'disabled':'')+'><span class="letter">'+(good?icon('check'):wrong?icon('x'):'АБВГ'[i])+'</span><span>'+txt+'</span></button>'
+ }).join('');
+ const feedback=state.solved?'<div class="note good after row" id="feedback"><div><strong>Верно</strong>'+q.explain+'</div><button id="next" class="btn primary">'+nextLabel()+'</button></div>':state.wrong?'<div class="note bad after" id="feedback"><strong>Попробуйте ещё раз</strong>'+state.wrong+'</div>':'';
+ $('work').innerHTML=qHeader(q.title,state.solved?'':q.tip)+(q.context?'<div class="case-overview">'+q.context+'</div>':'')+'<div class="options">'+ops+'</div>'+feedback;
+ if($('hint'))$('hint').onclick=showHint;
+ document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>answer(b.dataset.answer));
+ if($('next'))$('next').onclick=proceed
+}
+function answer(id){
+ if(state.solved||state.missed.includes(id))return;
+ const q=state.question;state.dirty=true;
+ if(id===q.answer){
+  state.solved=true;state.current.selected=q.options.find(o=>o[0]===id)[1];state.current.explain=q.explain;state.log.push(state.current);
+ }else{
+  state.wrong=mistake(id);state.missed.push(id);state.current.errors.push(q.options.find(o=>o[0]===id)[1]);
+ }
+ renderQuestion();reveal($('feedback'))
+}
+function nextLabel(){
+ const k=state.phase;
+ if(k==='prepare'||(k==='evaluate'&&!state.after))return 'К дефибриллятору';
+ if((k==='evaluate'&&state.after)||(k==='stable'&&c.action!=='consult'))return 'К разбору';
+ return 'Далее'
+}
+function proceed(){
+ if(!state.solved)return;
+ switch(state.phase){
+ case 'rhythm':show('decision');break;
+ case 'decision':show(c.action==='sync'?'prepare':'stable');break;
+ case 'stable':show(c.action==='consult'?'prepare':'finish');break;
+ case 'prepare':openDevice();break;
+ case 'evaluate':if(state.after)show('finish');else{state.round++;openDevice()}break;
+ }
+ bringWork()
+}
+function openDevice(){
+ state.device=freshDevice();paused=false;show('device');
+ if(innerWidth<=730)$('monitor').scrollIntoView({block:'start'});else window.scrollTo(0,0)
+}
+function check(id,pressed,txt,disabled=false){
+ return '<button class="check" id="'+id+'" aria-pressed="'+!!pressed+'" '+(disabled?'disabled':'')+'><span class="tickbox">'+(pressed?icon('check'):'')+'</span><span>'+txt+'</span></button>'
+}
+function renderDevice(){
+ const d=state.device,locked=d.phase!=='empty',ready=d.phase==='ready',busy=d.phase==='charging';
+ const heading=state.round===1?'Настройте дефибриллятор':'Повторная кардиоверсия';
+ const hint='Включите SYNC и проверьте, что жёлтые метки стоят над каждым R, не над T. '+calc().explain+' После заряда предупредите команду, исключите контакт с пациентом и удерживайте «Разряд» до ближайшего R.';
+ $('work').innerHTML=qHeader(heading,hint)+
+ '<div class="case-overview">'+shortNames[c.type]+' · '+c.kg+' кг · Бифазный импульс'+(state.round===2?' · Первый разряд '+fmt(state.shocks[0])+' Дж без эффекта':'')+'</div>'+
+ '<div class="dashboard"><div class="device">'+
+ '<div class="row"><b>Синхронизация</b><button class="btn sync '+(d.sync?'on':'')+'" id="sync" aria-pressed="'+d.sync+'" '+(locked?'disabled':'')+'>'+icon('wave')+'SYNC '+(d.sync?'ВКЛ':'ВЫКЛ')+'</button></div>'+
+ check('markers',d.markers,'Метка над каждым зубцом R',!d.sync||locked)+
+ '<div class="row"><label for="energy"><b>Энергия разряда</b></label><div class="field"><input type="text" id="energy" inputmode="decimal" maxlength="7" placeholder="—" autocomplete="off" '+(locked?'disabled':'')+' aria-label="Энергия разряда в джоулях"><b>Дж</b></div></div>'+
+ (!mode?'<div class="presets">'+[50,100,150,200].map(v=>'<button class="btn '+(Number(d.energy)===v?'selected':'')+'" data-j="'+v+'" '+(locked?'disabled':'')+'>'+v+'</button>').join('')+'</div>':'<small>Введите энергию в джоулях для ребёнка массой '+c.kg+' кг.</small>')+
+ '</div><div class="device">'+
+ '<button class="btn charge '+(ready?'ready':busy?'busy':'')+'" id="charge">'+icon('bolt')+(ready?'Сбросить заряд · '+fmt(d.energy)+' Дж':busy?'Идёт зарядка · отменить':'Зарядить')+'</button>'+
+ check('clear',d.clear,'Поток O₂ отведён от груди. Команда «Отойти!» Никто не касается пациента.',!ready)+
+ '<button id="shock" class="btn" '+(!(ready&&d.clear)?'disabled':'')+'>'+icon('bolt')+'Разряд'+(ready?' · '+fmt(d.energy)+' Дж':'')+'</button>'+
+ '<small>Удерживайте «Разряд» до зубца R.</small></div></div>'+
+ '<div id="deviceNote" role="status" '+(d.issue?'':'hidden')+' class="note after '+(d.bad?'bad':'good')+'">'+d.issue+'</div>';
+ $('energy').value=d.energy;
+ $('hint').onclick=showHint;
+ $('sync').onclick=()=>{
+  d.sync=!d.sync;d.markers=false;d.issue='';state.dirty=true;
+  if(d.sync&&innerWidth<=730)$('monitor').scrollIntoView({block:'start'});
+  readings();draw();renderDevice()
+ };
+ $('markers').onclick=()=>{d.markers=!d.markers;d.issue='';renderDevice()};
+ $('energy').oninput=e=>{d.energy=e.target.value;d.issue='';$('deviceNote').hidden=true;document.querySelectorAll('[data-j]').forEach(b=>b.classList.toggle('selected',String(b.dataset.j)===d.energy))};
+ document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{d.energy=b.dataset.j;d.issue='';renderDevice()});
+ $('charge').onclick=charge;
+ $('clear').onclick=()=>{d.clear=!d.clear;d.issue='';renderDevice();if(d.clear)reveal($('shock').parentElement)};
+ const shock=$('shock');
+ shock.onpointerdown=e=>{if(e.button!==0||!e.isPrimary||shock.disabled)return;e.preventDefault();shock.setPointerCapture(e.pointerId);beginHold(e.pointerId)};
+ shock.onpointerup=shock.onlostpointercapture=shock.onpointercancel=e=>{if(hold?.pointer===e.pointerId)stopHold()};
+ shock.oncontextmenu=e=>e.preventDefault();
+ shock.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)beginHold('keyboard')}};
+ shock.onkeyup=e=>{if(['Enter',' '].includes(e.key))stopHold()};
+ shock.onblur=()=>{if(hold?.pointer==='keyboard')stopHold()};
+ shock.onclick=e=>{if(e.detail===0&&!hold&&e.isTrusted)beginHold('assistive')};
+ buttons()
+}
+function issue(msg,record){
+ const d=state.device;d.issue=msg;d.bad=!!record;
+ if(record&&!state.current.errors.includes(record))state.current.errors.push(record);
+ $('deviceNote').className='note after '+(record?'bad':'warn');$('deviceNote').textContent=msg;$('deviceNote').hidden=false;
+ if(record)reveal($('deviceNote'))
+}
+function charge(){
+ const d=state.device;
+ if(d.phase!=='empty'){
+  clearTimeout(chargeTimer);hold=null;d.phase='empty';d.clear=false;d.issue='Заряд сброшен. Перед новой зарядкой проверьте метки.';d.markers=false;d.bad=false;renderDevice();return
+ }
+ if(!d.sync)return issue('Сначала выберите режим синхронизации. При этом ритме несинхронизированный разряд опасен.','Попытка зарядить без SYNC');
+ if(!d.markers)return issue('На ЭКГ должна быть метка над каждым R. Убедитесь в этом и подтвердите проверку.','Метки R не проверены');
+ const raw=d.energy.trim().replace(',','.'),j=Number(raw);
+ if(!/^\d+(\.\d+)?$/.test(raw)||!Number.isFinite(j)||j<=0)return issue('Введите положительное число в джоулях.');
+ const range=calc();
+ if(j<range.lo||j>range.hi)return issue('Выбрано '+fmt(j)+' Дж. '+range.explain,'Выбрана неверная энергия '+fmt(j)+' Дж');
+ d.energy=String(j);paused=false;readings();d.phase='charging';d.issue='';d.bad=false;renderDevice();tone(530,.22);
+ chargeTimer=setTimeout(()=>{
+  if(state.device!==d||d.phase!=='charging')return;
+  d.phase='ready';d.issue='Заряжен · '+fmt(j)+' Дж. Предупредите команду и подтвердите безопасность.';renderDevice();tone(1120,.22,.055);reveal($('clear'))
+ },1400)
+}
+function beginHold(pointer){
+ const d=state.device;
+ if(hold||state.phase!=='device'||d.phase!=='ready'||!d.sync||!d.markers||!d.clear||paused||zoom||$('modal').open)return;
+ hold={start:now,pointer};$('shock').classList.add('holding');$('shock').textContent='Ожидание зубца R…';$('deviceNote').hidden=true
+}
+function stopHold(){
+ if(!hold)return;
+ hold=null;if(!$('shock'))return;
+ $('shock').classList.remove('holding');$('shock').innerHTML=icon('bolt')+'Разряд · '+fmt(state.device.energy)+' Дж';
+ issue('Кнопка отпущена до зубца R. Разряда не было. Ещё раз убедитесь в безопасности и удерживайте кнопку до срабатывания.')
+}
+function safetyReset(){
+ if(!state||state.phase!=='device')return;
+ stopHold();const d=state.device;
+ if(d.phase!=='empty'){
+ clearTimeout(chargeTimer);d.phase='empty';d.markers=false;d.clear=false;d.issue='Симуляция прервана. Заряд сброшен, снова проверьте метки.';d.bad=false;renderDevice()
+ }
+}
+window.addEventListener('blur',()=>{if(hold)stopHold()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)safetyReset();lastFrame=performance.now()});
+function deliver(t){
+ const d=state.device;if(!hold||d.phase!=='ready'||!d.clear||!d.sync||!d.markers)return;
+ hold=null;let j=Number(d.energy);state.shocks.push(j);
+ state.current.selected='SYNC · '+fmt(j)+' Дж'+(mode?' ('+fmt(+(j/c.kg).toFixed(3))+' Дж/кг)':'');
+ state.current.explain=calc().explain+' Метки R и безопасность проверены.';
+ state.log.push(state.current);state.after=!c.repeat||state.round>1;
+ state.device=freshDevice();impulses.push(t);
+ if(state.after){
+  beats=beats.filter(b=>b.t<=t);beats.push({t:t+60/c.after[0],type:'nsr'});extendBeats()
+ }
+ tone(215,.15,.08);$('monitor').classList.remove('shock-flash');void $('monitor').offsetWidth;$('monitor').classList.add('shock-flash');
+ show('checkup');$('monitor').scrollIntoView({block:'start'})
+}
+function checkup(){
+ $('work').innerHTML=qHeader('Разряд выполнен · '+fmt(state.shocks.at(-1))+' Дж')+
+ '<div class="note good before">Импульс синхронизирован с зубцом R. Режим SYNC на этом приборе отключился.</div>'+
+ '<div class="row" style="flex-wrap:wrap"><p>Снова оцените ритм и кровообращение.</p><button id="assess" class="btn primary">'+icon('heart')+'Проверить пульс и АД</button></div>';
+ $('assess').onclick=()=>{show('evaluate');$('monitor').scrollIntoView({block:'start'})}
+}
+function finish(){
+ const log=state.log,total=log.length,first=log.filter(l=>!l.errors.length).length,hints=log.filter(l=>l.hint).length;
+ if(!state.saved){
+  historyList.unshift({m:mode,i:index,total,first,hints,shocks:state.shocks.length,when:Date.now()});historyList.length=Math.min(100,historyList.length);saveHistory();state.saved=true
+ }
+ let summary=state.shocks.length?'Синусовый ритм восстановлен. '+(state.shocks.length===2?'Первый разряд не купировал приступ. После повторной проверки SYNC второй разряд был успешным.':'Кардиоверсия выполнена успешно.'):'Вы обоснованно отказались от срочного разряда и выбрали дальнейшую тактику.';
+ $('work').innerHTML='<div class="row question-top"><h2>Разбор сценария</h2><div class="score">'+first+' из '+total+'</div></div>'+
+ '<div class="note good"><strong>'+shortNames[c.type]+' · '+c.who.toLowerCase()+'</strong>'+summary+'</div>'+
+ '<p style="margin-top:15px">С первого раза — <b>'+first+' из '+total+'</b>. Этапов с подсказкой — <b>'+hints+'</b>.</p>'+
+ '<div class="report">'+log.map(l=>'<div>'+icon(l.errors.length?'reset':l.hint?'bulb':'check',l.errors.length?'tip':l.hint?'tip':'mint')+'<b>'+l.label+'</b><p><b>'+l.selected+'</b><br>'+l.explain+(l.errors.length?'<br><span class="error">Ваши ошибки. '+l.errors.join(' · ')+'.</span>':'')+(l.hint?'<br><span class="tip">Использована подсказка.</span>':'')+'</p></div>').join('')+'</div>'+
+ '<div class="actions"><button class="btn" id="repeat">'+icon('reset')+'Повторить</button><button class="btn primary" id="forward">Следующий сценарий</button></div>';
+ $('repeat').onclick=()=>start(mode,index);$('forward').onclick=()=>start(mode,(index+1)%groups[mode].length);
+ $('steps').scrollIntoView({block:'start'})
+}
+function modal(title,html){
+ safetyReset();
+ $('modalTitle').textContent=title;$('inside').innerHTML=html;
+ if(!$('modal').open)$('modal').showModal();
+ $('modal').scrollTop=0;$('close').focus({preventScroll:true})
+}
+$('close').onclick=()=>$('modal').close();
+$('modal').onclick=e=>{if(e.target===$('modal')){const r=$('modal').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('modal').close()}};
+function confirmStart(m,i){
+ if(!state.dirty||state.phase==='finish')return start(m,i);
+ modal(m===mode&&i===index?'Начать заново?':'Сменить сценарий?','<p>Текущая попытка не завершена. Её ответы не попадут в результаты.</p><div class="actions"><button class="btn" id="cancel">Продолжить попытку</button><button class="btn primary" id="confirm">Начать заново</button></div>');
+ $('cancel').onclick=()=>$('modal').close();$('confirm').onclick=()=>start(m,i)
+}
+$('adult').onclick=()=>{if(mode)confirmStart(0,0)};
+$('child').onclick=()=>{if(!mode)confirmStart(1,0)};
+$('mix').onclick=()=>confirmStart(mode,shuffle(groups[mode].map((_,i)=>i).filter(i=>i!==index))[0]);
+$('again').onclick=()=>confirmStart(mode,index);
+function listCases(instructor=false){
+ modal('Сценарии · '+(mode?'Ребёнок':'Взрослый'),check('instructor',instructor,'Показать ответы инструктору')+
+ '<div class="scenario-list">'+groups[mode].map((v,i)=>{
+ const last=historyList.find(h=>h.m===mode&&h.i===i);
+ const diagnosis=shortNames[v.type]+' · '+({sync:v.repeat?'два разряда':'кардиоверсия',consult:'ухудшение и кардиоверсия',cause:'коррекция причины',vagal:'вагусные приёмы'})[v.action];
+ return '<button class="scenario '+(i===index?'here':'')+'" data-case="'+i+'"><span class="letter">'+(i+1)+'</span><span>'+v.who+' · '+v.kg+' кг'+(instructor?'<small>'+diagnosis+'</small>':'')+'</span>'+(last?'<b class="mint">'+last.first+'/'+last.total+'</b>':i===index?icon('wave','mint'):'')+'</button>'
+ }).join('')+'</div><p class="small">Выберите пациента. Справа указан результат последней попытки.</p>');
+ $('instructor').onclick=()=>listCases(!instructor);
+ document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{const i=+b.dataset.case;if(i===index)$('modal').close();else confirmStart(mode,i)})
+}
+$('cases').onclick=()=>listCases(false);
+function results(){
+ let first=historyList.reduce((n,h)=>n+h.first,0),total=historyList.reduce((n,h)=>n+h.total,0);
+ const date=new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+ modal('Результаты',historyList.length?'<div class="note good"><strong>Завершено попыток — '+historyList.length+'</strong>С первого раза пройдено '+first+' из '+total+' этапов ('+Math.round(first/total*100)+'%).</div><p class="small">Учитываются до 100 последних попыток '+(canStore?'в этом браузере.':'за текущий сеанс. Перезагрузка удалит историю.')+' Подсказки отмечаются отдельно.</p>'+
+ '<div class="history">'+historyList.map(h=>'<div><div class="row"><b>'+(h.m?'Ребёнок':'Взрослый')+' · Сценарий '+(h.i+1)+'</b><b class="mint">'+h.first+' / '+h.total+'</b></div><small>'+date.format(h.when)+' · Разрядов — '+h.shocks+' · Подсказок — '+h.hints+'</small></div>').join('')+'</div><div class="actions"><button class="btn" id="remove">Очистить историю</button></div>':'<p>Здесь появятся результаты завершённых сценариев. Каждый этап засчитывается с первого раза, если на нём не было ошибок. Подсказки учитываются отдельно.</p>');
+ if($('remove'))$('remove').onclick=()=>{
+ modal('Очистить историю?','<p>Результаты всех попыток в этом браузере будут удалены.</p><div class="actions"><button id="back" class="btn">Отмена</button><button id="erase" class="btn primary">Удалить</button></div>');
+ $('back').onclick=results;$('erase').onclick=()=>{historyList=[];saveHistory();results()}
+ }
+}
+$('results').onclick=results;
+const aha='https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/';
+const links=[['AHA · Электрическая кардиоверсия у взрослых',aha+'Algorithm-ACLS-Electrical-Cardioversion-250514.pdf'],['AHA · Тахиаритмия с пульсом у взрослых',aha+'Algorithm-ACLS-Tachycardia-250514.pdf'],['AHA и AAP · Тахиаритмия с пульсом у детей',aha+'Algorithm-PALS-Tachyarrhythmia-250117.pdf'],['AHA · Детская реанимация, раздел 19','https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-advanced-life-support'],['ZOLL · Синхронизация с зубцом R','https://www.zoll.com/en-au/about/medical-technology/cardioversion'],['Resuscitation Council UK · Безопасность разряда','https://lms.resus.org.uk/modules/m50-v2-tachycardia/10346/m50_t30_015sr.htm']];
+$('help').onclick=()=>modal('Как пройти сценарий',
+ '<ol><li>Выберите возрастную группу и пациента. Оцените ЭКГ и укажите наиболее вероятный ритм. Наличие пульса подтверждено при осмотре. По одной ЭКГ его установить нельзя.</li>'+
+ '<li>Прочитайте описание состояния и решите, нужна ли срочная кардиоверсия. Сценарии начинаются с подключённого монитора. В реальной работе сначала оценивают ABCDE, поддерживают дыхание и кровообращение.</li>'+
+ '<li>Если показан разряд, подготовьте пациента и настройте прибор. Проверьте метки, задайте энергию и зарядите. После проверки безопасности удерживайте кнопку разряда до срабатывания. Повторно оцените пациента.</li>'+
+ '<li>Завершите разбор. В результат засчитываются этапы без ошибочных ответов. Каждый разряд оценивается как отдельный этап.</li></ol>'+
+ '<p>Пауза останавливает только запись на мониторе. Пробел управляет паузой вне кнопок и полей. Для выхода из развёрнутого вида нажмите Esc. Звук изначально выключен.</p>'+
+ '<details><summary>Памятка по кардиоверсии</summary><p>Нестабильность должна быть вызвана тахиаритмией. Если возможно, обеспечьте седацию с учётом гемодинамики, не задерживая срочную помощь. При регулярной узкокомплексной тахикардии можно рассмотреть аденозин, если это не задерживает кардиоверсию.</p>'+
+ '<p><b>Взрослые.</b> По алгоритму AHA 2025 для данной модели при регулярной узкокомплексной СВТ и мономорфной ЖТ начальная энергия 100 Дж, при фибрилляции или трепетании предсердий — 200 Дж.</p>'+
+ '<p><b>Дети.</b> Начните с 0,5–1 Дж/кг, при отсутствии эффекта увеличьте до 2 Дж/кг.</p>'+
+ '<p>Проверьте метку над каждым R. На некоторых аппаратах SYNC выключается после разряда. При полиморфной ЖТ синхронизация ненадёжна. Если пациент критически нестабилен и синхронизация задерживает разряд, действуйте по экстренному алгоритму без синхронизации. При потере пульса немедленно переходите к алгоритму остановки кровообращения.</p></details>'+
+ '<details><summary>Инструктору</summary><p>В списке сценариев включите показ ответов для выбора конкретной аритмии. Открыв случай, передайте устройство студенту. Порядок вариантов меняется при повторе. Личные данные не запрашиваются. Для занятий без интернета скачайте HTML и откройте его в браузере.</p></details>'+
+ '<details><summary>Рекомендации и источники</summary><ul>'+links.map(([name,url])=>'<li><a target="_blank" rel="noopener noreferrer" href="'+url+'">'+name+'</a></li>').join('')+'</ul></details>'+
+ '<p class="small">Учебная модель для занятий с инструктором. ЭКГ и показатели синтетические, сетка масштабируется вместе с экраном. Доступны только сценарии с пульсом. Модель не предназначена для принятия решений у реального пациента. Сверяйтесь с местными протоколами и инструкцией конкретного дефибриллятора.</p>');
+$('offline').onclick=()=>{
+ const src='<!doctype html>\n<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1019"><title>Кардиоверсия · КардиоСим</title>'+$('ui').outerHTML+'</head><body>'+original+'<script id="logic">'+$('logic').textContent+'</scr'+'ipt></body></html>';
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([src],{type:'text/html;charset=utf-8'}));link.download='CardioSim.html';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+};
+document.addEventListener('keydown',e=>{
+ if($('modal').open)return;
+ if(e.key==='Escape'&&zoom){toggleZoom();return}
+ if(e.key===' '&&!e.target.closest('button,input,summary,a')&&!e.repeat){e.preventDefault();$('pause').click()}
+});
+start(0,0);requestAnimationFrame(runFrame);
+</script></body></html>
